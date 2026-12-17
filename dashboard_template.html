@@ -15,7 +15,8 @@
 </main><script>
 const DATA=__DATA__;
 const $=id=>document.getElementById(id), tr=(es,en)=>lang==='es'?es:en;
-let lang='es',limit=30,visible=[],selected=null,compare=[],saved=[];
+const requestedLang = new URLSearchParams(window.location.search).get('lang');
+let lang=/^en(?:-|$)/i.test(requestedLang || '')?'en':'es',limit=30,visible=[],selected=null,compare=[],saved=[];
 const key=p=>[p.league,p.season,p.identity].join('::');const byKey=new Map(DATA.map(p=>[key(p),p]));
 const normalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString(lang==='es'?'es-ES':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
